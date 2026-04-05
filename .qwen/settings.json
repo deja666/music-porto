@@ -1,0 +1,57 @@
+{
+  "model": {
+    "name": "coder-model",
+    "temperature": 0.2
+  },
+  "tools": {
+    "approvalMode": "default",
+    "autoApproveReadOnly": true
+  },
+  "context": {
+    "fileName": [
+      "QWEN.md",
+      "README.md",
+      "package.json"
+    ]
+  },
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "."
+      ]
+    },
+    "context7": {
+      "command": "context7-mcp",
+      "args": [
+        "--transport",
+        "stdio"
+      ]
+    },
+    "magicuidesign-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@magicuidesign/mcp@latest"
+      ]
+    },
+    "puppeteer": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-puppeteer"
+      ]
+    }
+  },
+  "$version": 3,
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npx *)",
+      "Bash(mkdir *)",
+      "mcp__filesystem__create_directory"
+    ]
+  }
+}
